@@ -27,6 +27,7 @@ def summarize(info):
             "width": video["width"],
             "height": video["height"],
             "fps": round(int(num) / int(den), 2),
+            "pix_fmt": video.get("pix_fmt"),
         }
     if audio:
         summary["audio"] = {
