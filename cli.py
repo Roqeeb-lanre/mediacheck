@@ -7,6 +7,7 @@ import sys
 from probe import probe, summarize
 from detect import detect_black, detect_silence, measure_loudness
 from checks import run_checks, run_content_checks
+from report import render_html
 
 
 def cmd_probe(args):
@@ -73,6 +74,11 @@ def cmd_check(args):
             json.dump(reports, f, indent=2)
         print(f"Report saved to {args.output}")
 
+    if args.html:
+        with open(args.html, "w") as f:
+            f.write(render_html(reports, args.spec))
+        print(f"HTML report saved to {args.html}")
+
     return 0 if all(r["passed"] for r in reports) else 1
 
 
@@ -96,6 +102,7 @@ def main():
     c.add_argument("--spec", required=True, help="path to a spec JSON file")
     c.add_argument("--json", action="store_true", help="print results as JSON")
     c.add_argument("-o", "--output", help="save the results to a JSON file")
+    c.add_argument("--html", help="save an HTML report to this file")
     c.set_defaults(func=cmd_check)
 
     args = parser.parse_args()
