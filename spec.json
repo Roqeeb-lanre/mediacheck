@@ -1,5 +1,8 @@
 {
   "video": { "codec": "h264", "width": 1280, "height": 720, "fps": 30 },
   "audio": { "codec": "aac", "sample_rate": 48000 },
-  "max_duration": 600
+  "max_duration": 600,
+  "max_black_seconds": 0.5,
+  "max_silence_seconds": 1.0,
+  "loudness": { "target_lufs": -23, "tolerance": 1, "max_true_peak": -1 }
 }
